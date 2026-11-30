@@ -1,0 +1,27 @@
+.layout {
+  display: grid;
+  grid-template-columns: 200px 1fr 200px;
+  grid-template-rows: 50px 1fr;
+  grid-template-areas: "left top right"
+                       "left content right";
+  height: 100vh;
+}
+
+.left-sidebar {
+  grid-area: left;
+  background: red;
+}
+
+.right-sidebar {
+  grid-area: right;
+  background: purple;
+}
+
+.topbar {
+  grid-area: top;
+  background: blue;
+}
+
+.content { 
+  grid-area: content;
+}

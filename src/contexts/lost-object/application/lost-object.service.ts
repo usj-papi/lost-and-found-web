@@ -15,4 +15,12 @@ export class LostObjectService {
       .findAll()
       .then((lostObjectsDTO) => lostObjectsDTO.map((dto) => this.lostObjectMapper.toEntity(dto)));
   }
+
+  findLostObjectById(id: string): Promise<LostObject | null> {
+    return this.lostObjectsRepository
+      .findById(id)
+      .then((lostObjectDTO) =>
+        lostObjectDTO ? this.lostObjectMapper.toEntity(lostObjectDTO) : null,
+      );
+  }
 }

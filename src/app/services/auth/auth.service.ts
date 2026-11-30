@@ -1,4 +1,4 @@
-import { inject, Service } from '@angular/core';
+import { computed, inject, Service } from '@angular/core';
 import { jwtDecode } from 'jwt-decode';
 import { UserService } from '../../../contexts/users/application/user.service';
 import { User, UserRole } from '../../../contexts/users/domain/entities/user.entity';
@@ -12,6 +12,8 @@ export class AuthService {
   private user: User | undefined;
   private token: string | undefined;
   private refreshToken: string | undefined;
+
+  public isAuthenticated = computed(() => !!this.token && !!this.user);
 
   constructor() {
     this.token = this.localStorageService.getItem(LocalStorageKeys.TOKEN) ?? undefined;

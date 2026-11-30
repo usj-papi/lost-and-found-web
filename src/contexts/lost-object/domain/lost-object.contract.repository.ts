@@ -6,4 +6,5 @@ import { LostObjectDTO } from './dtos/lost-object.dto';
 })
 export abstract class LostObjectRepository {
   abstract findAll(): Promise<LostObjectDTO[]>;
+  abstract findById(id: string): Promise<LostObjectDTO | null>;
 }

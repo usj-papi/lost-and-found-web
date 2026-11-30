@@ -13,7 +13,7 @@
   } @else {
     @for (lostObject of lostObjects(); track lostObject.id) {
       @let position = $index + 1;
-      <dz-table-row>
+      <dz-table-row [routerLink]="['/lost-objects', lostObject.id]">
         <dz-table-cell label="ID">{{ position }}</dz-table-cell>
         <dz-table-cell label="Name">{{ lostObject.name }}</dz-table-cell>
         <dz-table-cell label="Location">{{ lostObject.location }}</dz-table-cell>

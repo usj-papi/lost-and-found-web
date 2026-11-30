@@ -1,7 +1,4 @@
-<p>Lost object: {{ lostObjectId() | json }}</p>
-<app-my-button
-  [text]="'Click me!'"
-  (clicked)="incrementId()"
-/>
-
-<button>Hola</button>
+<p>Name: {{ lostObject()?.name }}</p>
+<p>Description: {{ lostObject()?.description }}</p>
+<p>Location: {{ lostObject()?.location }}</p>
+<p>Status: {{ lostObject()?.status }}</p>

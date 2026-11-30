@@ -15,4 +15,10 @@ export class LostObjectHttpRepository extends LostObjectRepository {
   override findAll(): Promise<LostObjectDTO[]> {
     return firstValueFrom(this.httpClient.get<LostObjectDTO[]>(`${this.apiUrl}/lost-objects`));
   }
+
+  override findById(id: string): Promise<LostObjectDTO | null> {
+    return firstValueFrom(
+      this.httpClient.get<LostObjectDTO | null>(`${this.apiUrl}/lost-objects/${id}`),
+    );
+  }
 }
