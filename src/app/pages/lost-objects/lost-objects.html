@@ -1,11 +1,45 @@
-<ul>
+<dz-table>
+<dz-table-header>
+  <dz-table-head> # </dz-table-head>
+  <dz-table-head> Name </dz-table-head>
+  <dz-table-head> Location </dz-table-head>
+  <dz-table-head> Status </dz-table-head>
+</dz-table-header>
+<dz-table-body>
   @if (lostObjects() === null) {
-    Loading...
-  } @else if (lostObjects()?.length === 0) {
-    <li>No lost objects found.</li>
+    <dz-table-row>
+      <dz-table-cell colspan="4">Loading...</dz-table-cell>
+    </dz-table-row>
   } @else {
     @for (lostObject of lostObjects(); track lostObject.id) {
-      <li>{{ lostObject.name }}</li>
+      @let position = $index + 1;
+      <dz-table-row>
+        <dz-table-cell label="ID">{{ position }}</dz-table-cell>
+        <dz-table-cell label="Name">{{ lostObject.name }}</dz-table-cell>
+        <dz-table-cell label="Location">{{ lostObject.location }}</dz-table-cell>
+        <dz-table-cell label="Status">
+          @switch (lostObject.status) {
+            @case ('returned') {
+              <app-badge [badgeType]="badgeTypeEnum.Primary">
+                {{ lostObject.status | uppercase }}
+              </app-badge>
+            }
+            @case ('stored') {
+              <app-badge [badgeType]="badgeTypeEnum.Secondary">
+                {{ lostObject.status | uppercase }}
+              </app-badge>
+            }
+            @default {
+              <app-badge [badgeType]="badgeTypeEnum.Secondary">
+                Unknown
+              </app-badge>
+            }
+          }
+        </dz-table-cell>
+      </dz-table-row>
+    } @empty {
+      <p>No lost objects found.</p>
     }
   }
-</ul>
+</dz-table-body>
+</dz-table>

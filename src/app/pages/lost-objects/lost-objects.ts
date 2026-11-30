@@ -1,14 +1,19 @@
+import { UpperCasePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { DZ_TABLE_IMPORTS } from '@diezproyectos/diez-table';
 import { FindLostObjectsUseCase } from '../../../contexts/lost-object/application/usecases/find-lost-objects.usecase';
 import { LostObject } from '../../../contexts/lost-object/domain/entities/lost-object.entity';
+import { Badge, BadgeType } from '../../components/badge/badge';
 
 @Component({
-  imports: [],
+  imports: [DZ_TABLE_IMPORTS, Badge, UpperCasePipe],
   selector: 'app-lost-objects',
   styleUrl: './lost-objects.css',
   templateUrl: './lost-objects.html',
 })
 export class LostObjects implements OnInit {
+  badgeTypeEnum = BadgeType;
+
   private readonly findAllLostObjectsUseCase = inject(FindLostObjectsUseCase);
 
   public lostObjects = signal<LostObject[] | null>(null);

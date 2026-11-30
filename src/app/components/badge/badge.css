@@ -1,0 +1,19 @@
+.badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: #e5e7eb;
+  display: block;
+  width: fit-content;
+}
+
+.primary {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+.secondary {
+  background-color: #f6e528;
+  color: #4b5563;
+}
