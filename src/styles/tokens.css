@@ -1,0 +1,119 @@
+/* =========================================================
+   DESIGN TOKENS
+   ========================================================= */
+
+:root {
+  /* ---------- Colores base (negro con opacidades) ---------- */
+  --black-100: #1c1c1c;
+  --black-80: rgba(28, 28, 28, 0.8);
+  --black-40: rgba(28, 28, 28, 0.4);
+  --black-20: rgba(28, 28, 28, 0.2);
+  --black-10: rgba(28, 28, 28, 0.1);
+  --black-5: rgba(28, 28, 28, 0.05);
+
+  --white-100: #ffffff;
+  --white-80: rgba(255, 255, 255, 0.8);
+  --white-40: rgba(255, 255, 255, 0.4);
+  --white-20: rgba(255, 255, 255, 0.2);
+  --white-10: rgba(255, 255, 255, 0.1);
+  --white-5: rgba(255, 255, 255, 0.05);
+
+  /* ---------- Fondos ---------- */
+  --bg-light: #f7f9fb;   /* tarjetas y bloques suaves */
+  --bg-blue: #e3f5ff;    /* tarjetas KPI destacadas */
+  --bg-purple: #e5ecf6;  /* tarjetas KPI destacadas */
+  --bg-purple-50: rgba(229, 236, 246, 0.5); /* Primary/Purple 50% */
+  --brand: #000000;      /* Primary/Brand */
+
+  /* ---------- Colores secundarios / acento ---------- */
+  --indigo: #95a4fc;
+  --purple: #c6c7f8;
+  --cyan: #a8c5da;
+  --blue: #b1e3ff;
+  --mint: #baedbd;
+  --green: #a1e3cb;
+  --yellow: #ffe999;
+  --orange: #ffcb83;
+  --red: #ff4747;
+
+  /* Estados (texto sobre fondo blanco) */
+  --success: #4aa785;
+  --warning: #ffc555;
+  --danger: #ff4747;
+  --info: #59a8d4;
+  --pending: #8a8cd9;
+
+  /* ---------- Roles semánticos (usa ESTOS en tu código) ---------- */
+  --color-bg: var(--white-100);
+  --color-surface: var(--bg-light);
+  --color-text: var(--black-100);
+  --color-text-muted: var(--black-40);
+  --color-border: var(--black-10);
+  --color-hover: var(--black-5);
+  --color-primary: var(--black-100);
+  --color-on-primary: var(--white-100);
+  --color-accent: var(--indigo);
+  --color-focus: var(--indigo);
+
+  /* ---------- Tipografía ---------- */
+  --font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-features: 'ss01' 1, 'cv01' 1, 'cv11' 1; /* alternativas de Inter usadas en Figma */
+
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px  ← cuerpo por defecto */
+  --text-md: 1.125rem;   /* 18px */
+  --text-lg: 1.5rem;     /* 24px */
+  --text-xl: 3rem;       /* 48px */
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+
+  --leading-xs: 1.125rem; /* 18px */
+  --leading-sm: 1.25rem;  /* 20px */
+  --leading-md: 1.5rem;   /* 24px */
+  --leading-lg: 2.25rem;  /* 36px */
+  --leading-xl: 3.625rem; /* 58px */
+
+  /* ---------- Espaciado (múltiplos de 4px) ---------- */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-7: 1.75rem;  /* 28px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+
+  /* ---------- Bordes y radios ---------- */
+  --radius-sm: 0.5rem;   /* 8px  botones, inputs, items */
+  --radius-md: 0.75rem;  /* 12px */
+  --radius-lg: 1rem;     /* 16px tarjetas */
+  --radius-full: 999px;  /* píldoras, avatares */
+
+  --border: 1px solid var(--color-border);
+
+  /* ---------- Sombras ---------- */
+  --shadow-sm: 0 1px 2px var(--black-10);
+  --shadow-md: 0 4px 16px var(--black-10);
+
+  /* ---------- Efectos ---------- */
+  --blur-bg: blur(20px); /* "BG blur 40" de Figma (radio 40 ≈ blur(20px) en CSS) */
+
+  /* ---------- Movimiento ---------- */
+  --transition: 150ms ease;
+}
+
+/* ---------- Modo oscuro: <html data-theme="dark"> ---------- */
+[data-theme='dark'] {
+  --color-bg: #1c1c1c;
+  --color-surface: var(--white-5);
+  --color-text: var(--white-100);
+  --color-text-muted: var(--white-40);
+  --color-border: var(--white-10);
+  --color-hover: var(--white-5);
+  --color-primary: var(--purple);
+  --color-on-primary: var(--black-100);
+  --bg-blue: #2a2f37;
+  --bg-purple: #282a3a;
+}
