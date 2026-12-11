@@ -1,0 +1,24 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  width: 100%;
+}
+
+h1 {
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+}
+
+/* Inside the dashboard the card sits on the left instead of centred */
+.form-card {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.state-panel {
+  width: 100%;
+  max-width: 560px;
+}

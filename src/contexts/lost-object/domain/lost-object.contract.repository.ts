@@ -8,5 +8,6 @@ import { UpdateLostObjectDTO } from './dtos/update-lost-object.dto';
 export abstract class LostObjectRepository {
   abstract findAll(): Promise<LostObjectDTO[]>;
   abstract findById(id: string): Promise<LostObjectDTO | null>;
+  abstract create(lostObject: UpdateLostObjectDTO): Promise<LostObjectDTO>;
   abstract update(id: string, lostObject: UpdateLostObjectDTO): Promise<LostObjectDTO>;
 }

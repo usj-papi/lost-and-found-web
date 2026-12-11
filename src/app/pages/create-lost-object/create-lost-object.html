@@ -1,0 +1,33 @@
+<a class="back-link" [routerLink]="['/lost-objects']">
+  <svg lucideArrowLeft></svg> Back to detail
+</a>
+
+<h1>Create lost object</h1>
+
+<form class="form-card" (submit)="handleCreate($event)">
+  <app-text-input
+    label="Name"
+    [formField]="lostObjectForm.name" />
+  <app-textarea-input
+    label="Description"
+    [formField]="lostObjectForm.description" />
+  <app-text-input
+    label="Location"
+    placeholder="e.g. Library, second floor"
+    [formField]="lostObjectForm.location" />
+  <app-select-input
+    label="Status"
+    [options]="statusOptions"
+    [formField]="lostObjectForm.status" />
+
+  <div class="actions">
+    <button
+      type="submit"
+      class="button button-primary"
+      [disabled]="lostObjectForm().submitting()"
+    >
+      {{ lostObjectForm().submitting() ? 'Saving…' : 'Save changes' }}
+    </button>
+    <a class="button" [routerLink]="['/lost-objects']">Cancel</a>
+  </div>
+</form>

@@ -1,28 +1,40 @@
-<div class="layout">
+<div class="layout" [class.hidden-left]="!isLeftSidebarOpen()" [class.hidden-right]="!isRightSidebarOpen()">
   <nav class="left-sidebar">
-    <h1>Lost and found</h1>
-    <div class="menu">
-      <ul>
-        <li><a routerLink="/"><svg lucideHouse></svg> Home</a></li>
-        <li><a routerLink="/lost-objects" routerLinkActive="active"><svg lucideBox></svg> Lost objects</a></li>
-        <li><a routerLink="/users" routerLinkActive="active"><svg lucideUser></svg> Users</a></li>
-      </ul>
-  
-      <div class="user-info">
-        <div class="user-avatar">
-          <svg lucideUser></svg>
-        </div>
-        <div class="user-details">
-          <div class="user-details-name">
-            <span class="user-name">{{ userName() }}</span>
-            <span class="user-role">{{ userRole() }}</span>
+    <div class="left-sidebar-content">
+      <h1>Lost and found</h1>
+      <div class="menu">
+        <ul>
+          <li><a routerLink="/"><svg lucideHouse></svg> Home</a></li>
+          <li><a routerLink="/lost-objects" routerLinkActive="active"><svg lucideBox></svg> Lost objects</a></li>
+          @if(isAdmin()) {
+            <li><a routerLink="/users" routerLinkActive="active"><svg lucideUser></svg> Users</a></li>
+          }
+        </ul>
+    
+        <div class="user-info">
+          <div class="user-avatar">
+            <svg lucideUser></svg>
           </div>
-          <button class="logout-btn" (click)="handleLogout()"><svg lucideLogOut></svg></button>
+          <div class="user-details">
+            <div class="user-details-name">
+              <span class="user-name">{{ userName() }}</span>
+              <span class="user-role">{{ userRole() }}</span>
+            </div>
+            <button class="logout-btn" (click)="handleLogout()"><svg lucideLogOut></svg></button>
+          </div>
         </div>
       </div>
     </div>
   </nav>
-  <div class="topbar">TOP</div>
+  <div class="topbar">
+    <button type="button" class="menu-toggle" (click)="toggleLeftSidebar()">
+      <svg lucidePanelLeft></svg>
+    </button>
+
+    <button type="button" class="menu-toggle" (click)="toggleRightSidebar()">
+      <svg lucidePanelRight></svg>
+    </button>
+  </div>
   <div class="content">
     <div class="content-wrapper">
       <router-outlet></router-outlet>

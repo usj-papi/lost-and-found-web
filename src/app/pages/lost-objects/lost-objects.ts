@@ -1,7 +1,7 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DZ_TABLE_IMPORTS } from '@diezproyectos/diez-table';
-import { LucideRefreshCw, LucideSearch } from '@lucide/angular';
+import { LucidePlus, LucideRefreshCw, LucideSearch } from '@lucide/angular';
 import { FindLostObjectsUseCase } from '../../../contexts/lost-object/application/usecases/find-lost-objects.usecase';
 import {
   LostObject,
@@ -9,17 +9,29 @@ import {
 } from '../../../contexts/lost-object/domain/entities/lost-object.entity';
 import { Skeleton } from '../../components/skeleton/skeleton';
 import { StatusBadge } from '../../components/status-badge/status-badge';
+import { AuthService } from '../../services/auth/auth.service';
 
 type StatusFilter = LostObjectStatus | 'all';
 
 @Component({
-  imports: [DZ_TABLE_IMPORTS, RouterLink, StatusBadge, Skeleton, LucideRefreshCw, LucideSearch],
+  imports: [
+    DZ_TABLE_IMPORTS,
+    RouterLink,
+    StatusBadge,
+    Skeleton,
+    LucideRefreshCw,
+    LucideSearch,
+    LucidePlus,
+  ],
   selector: 'app-lost-objects',
   styleUrl: './lost-objects.css',
   templateUrl: './lost-objects.html',
 })
 export class LostObjects implements OnInit {
   private readonly findLostObjectsUseCase = inject(FindLostObjectsUseCase);
+  private readonly authService = inject(AuthService);
+
+  protected readonly isAdmin = computed(() => this.authService.isAdmin());
 
   protected readonly status = signal<'loading' | 'loaded' | 'error'>('loading');
   protected readonly lostObjects = signal<LostObject[]>([]);

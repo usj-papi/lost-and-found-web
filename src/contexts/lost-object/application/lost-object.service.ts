@@ -27,6 +27,12 @@ export class LostObjectService {
       );
   }
 
+  createLostObject(lostObject: UpdateLostObject): Promise<LostObject> {
+    return this.lostObjectsRepository
+      .create(this.updateLostObjectMapper.toDTO(lostObject))
+      .then((lostObjectDTO) => this.lostObjectMapper.toEntity(lostObjectDTO));
+  }
+
   updateLostObject(id: string, lostObject: UpdateLostObject): Promise<LostObject> {
     return this.lostObjectsRepository
       .update(id, this.updateLostObjectMapper.toDTO(lostObject))

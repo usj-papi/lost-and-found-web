@@ -23,6 +23,12 @@ export class LostObjectHttpRepository extends LostObjectRepository {
     );
   }
 
+  override create(lostObject: UpdateLostObjectDTO): Promise<LostObjectDTO> {
+    return firstValueFrom(
+      this.httpClient.post<LostObjectDTO>(`${this.apiUrl}/lost-objects`, lostObject),
+    );
+  }
+
   override update(id: string, lostObject: UpdateLostObjectDTO): Promise<LostObjectDTO> {
     return firstValueFrom(
       this.httpClient.put<LostObjectDTO>(`${this.apiUrl}/lost-objects/${id}`, lostObject),

@@ -38,6 +38,11 @@ h1 {
   line-height: var(--leading-xs);
 }
 
+.buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
 /* Space between the two skeleton lines of the Name cell */
 app-skeleton + app-skeleton {
   margin-top: var(--space-1);
