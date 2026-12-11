@@ -1,0 +1,138 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+h1 {
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+}
+
+.count,
+.refreshing {
+  color: var(--color-text-muted);
+}
+
+.refreshing {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}
+
+/* ---------- Toolbar: search + status filter ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.search {
+  position: relative;
+  flex: 1;
+  max-width: 360px;
+}
+
+.search svg {
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-8);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search input:focus-visible,
+.segmented button:focus-visible,
+.name-link:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: var(--space-1);
+  gap: var(--space-1);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.segmented button {
+  padding: var(--space-1) var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.segmented button:hover {
+  background: var(--color-hover);
+}
+
+/* The pressed button is the active filter */
+.segmented button[aria-pressed='true'] {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Table ---------- */
+dz-table {
+  --dz-table-border-color: var(--color-border);
+  --dz-table-head-font-weight: var(--weight-semibold);
+  --dz-table-label-color: var(--color-text-muted);
+}
+
+dz-table-row:hover {
+  background: var(--color-hover);
+}
+
+.name-link {
+  display: block;
+  font-weight: var(--weight-semibold);
+  border-radius: var(--radius-sm);
+}
+
+.name-link:hover {
+  text-decoration: underline;
+}
+
+/* One line only, cut with "…" when it is too long */
+.description {
+  display: block;
+  max-width: 40ch;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}
+
+/* Space between the two skeleton lines of the Name cell */
+app-skeleton + app-skeleton {
+  margin-top: var(--space-1);
+}

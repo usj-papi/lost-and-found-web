@@ -1,7 +1,9 @@
 import { inject, Injectable } from '@angular/core';
 import { LostObject } from '../domain/entities/lost-object.entity';
+import { UpdateLostObject } from '../domain/entities/update-lost-object.entity';
 import { LostObjectRepository } from '../domain/lost-object.contract.repository';
 import { LostObjectMapper } from '../domain/mappers/lost-object.mapper';
+import { UpdateLostObjectMapper } from '../domain/mappers/update-lost-object.mapper';
 
 @Injectable({
   providedIn: 'root',
@@ -9,6 +11,7 @@ import { LostObjectMapper } from '../domain/mappers/lost-object.mapper';
 export class LostObjectService {
   private readonly lostObjectsRepository = inject(LostObjectRepository);
   private readonly lostObjectMapper = new LostObjectMapper();
+  private readonly updateLostObjectMapper = new UpdateLostObjectMapper();
 
   findAllLostObjects(): Promise<LostObject[]> {
     return this.lostObjectsRepository
@@ -22,5 +25,11 @@ export class LostObjectService {
       .then((lostObjectDTO) =>
         lostObjectDTO ? this.lostObjectMapper.toEntity(lostObjectDTO) : null,
       );
+  }
+
+  updateLostObject(id: string, lostObject: UpdateLostObject): Promise<LostObject> {
+    return this.lostObjectsRepository
+      .update(id, this.updateLostObjectMapper.toDTO(lostObject))
+      .then((lostObjectDTO) => this.lostObjectMapper.toEntity(lostObjectDTO));
   }
 }

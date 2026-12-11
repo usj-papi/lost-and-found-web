@@ -1,0 +1,58 @@
+<a class="back-link" [routerLink]="['/lost-objects', id()]">
+  <svg lucideArrowLeft></svg> Back to detail
+</a>
+
+<h1>Edit lost object</h1>
+
+@switch (status()) {
+  @case ('loading') {
+    <div class="form-card" aria-busy="true">
+      <span class="visually-hidden">Loading…</span>
+      @for (field of [1, 2, 3, 4]; track field) {
+        <div class="field-skeleton">
+          <app-skeleton width="6em" />
+          <app-skeleton height="2.25em" />
+        </div>
+      }
+    </div>
+  }
+  @case ('not-found') {
+    <div class="state-panel">
+      <p>This lost object does not exist</p>
+      <a class="button" routerLink="/lost-objects">Go to the list</a>
+    </div>
+  }
+  @case ('error') {
+    <div class="state-panel">
+      <p>Could not load the lost object.</p>
+      <button type="button" class="button" (click)="load()">Try again</button>
+    </div>
+  }
+  @case ('loaded') {
+    <form class="form-card" novalidate (submit)="handleSave($event)">
+      <app-text-input label="Name" [formField]="lostObjectForm.name" />
+      <app-textarea-input label="Description" [formField]="lostObjectForm.description" />
+      <app-text-input
+        label="Location"
+        placeholder="e.g. Library, second floor"
+        [formField]="lostObjectForm.location"
+      />
+      <app-select-input
+        label="Status"
+        [options]="statusOptions"
+        [formField]="lostObjectForm.status"
+      />
+
+      <div class="actions">
+        <button
+          type="submit"
+          class="button button-primary"
+          [disabled]="lostObjectForm().submitting()"
+        >
+          {{ lostObjectForm().submitting() ? 'Saving…' : 'Save changes' }}
+        </button>
+        <a class="button" [routerLink]="['/lost-objects', id()]">Cancel</a>
+      </div>
+    </form>
+  }
+}

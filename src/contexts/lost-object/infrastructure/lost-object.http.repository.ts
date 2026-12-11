@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environment';
 import { LostObjectDTO } from '../domain/dtos/lost-object.dto';
+import { UpdateLostObjectDTO } from '../domain/dtos/update-lost-object.dto';
 import { LostObjectRepository } from '../domain/lost-object.contract.repository';
 
 @Injectable({
@@ -19,6 +20,12 @@ export class LostObjectHttpRepository extends LostObjectRepository {
   override findById(id: string): Promise<LostObjectDTO | null> {
     return firstValueFrom(
       this.httpClient.get<LostObjectDTO | null>(`${this.apiUrl}/lost-objects/${id}`),
+    );
+  }
+
+  override update(id: string, lostObject: UpdateLostObjectDTO): Promise<LostObjectDTO> {
+    return firstValueFrom(
+      this.httpClient.put<LostObjectDTO>(`${this.apiUrl}/lost-objects/${id}`, lostObject),
     );
   }
 }

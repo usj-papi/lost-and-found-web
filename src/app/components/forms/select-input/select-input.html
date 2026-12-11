@@ -1,16 +1,19 @@
 <label>
   <span class="label">{{ label() }}</span>
-  <select
-    #control
-    [class.invalid]="showErrors()"
-    [attr.aria-invalid]="showErrors()"
-    (change)="value.set(control.value)"
-    (blur)="touch.emit()"
-  >
-    @for (option of options(); track option.value) {
-      <option [value]="option.value" [selected]="option.value === value()">{{ option.label }}</option>
-    }
-  </select>
+  <span class="control">
+    <select
+      #control
+      [class.invalid]="showErrors()"
+      [attr.aria-invalid]="showErrors()"
+      (change)="value.set(control.value)"
+      (blur)="touch.emit()"
+    >
+      @for (option of options(); track option.value) {
+        <option [value]="option.value" [selected]="option.value === value()">{{ option.label }}</option>
+      }
+    </select>
+    <svg lucideChevronDown aria-hidden="true"></svg>
+  </span>
 </label>
 @if (showErrors()) {
   <ul class="errors" role="alert">

@@ -1,45 +1,105 @@
-<dz-table>
-<dz-table-header>
-  <dz-table-head> # </dz-table-head>
-  <dz-table-head> Name </dz-table-head>
-  <dz-table-head> Location </dz-table-head>
-  <dz-table-head> Status </dz-table-head>
-</dz-table-header>
-<dz-table-body>
-  @if (lostObjects() === null) {
-    <dz-table-row>
-      <dz-table-cell colspan="4">Loading...</dz-table-cell>
-    </dz-table-row>
-  } @else {
-    @for (lostObject of lostObjects(); track lostObject.id) {
-      @let position = $index + 1;
-      <dz-table-row [routerLink]="['/lost-objects', lostObject.id]">
-        <dz-table-cell label="ID">{{ position }}</dz-table-cell>
-        <dz-table-cell label="Name">{{ lostObject.name }}</dz-table-cell>
-        <dz-table-cell label="Location">{{ lostObject.location }}</dz-table-cell>
-        <dz-table-cell label="Status">
-          @switch (lostObject.status) {
-            @case ('returned') {
-              <app-badge [badgeType]="badgeTypeEnum.Primary">
-                {{ lostObject.status | uppercase }}
-              </app-badge>
-            }
-            @case ('stored') {
-              <app-badge [badgeType]="badgeTypeEnum.Secondary">
-                {{ lostObject.status | uppercase }}
-              </app-badge>
-            }
-            @default {
-              <app-badge [badgeType]="badgeTypeEnum.Secondary">
-                Unknown
-              </app-badge>
-            }
-          }
-        </dz-table-cell>
-      </dz-table-row>
-    } @empty {
-      <p>No lost objects found.</p>
+<header class="page-header">
+  <div>
+    <h1>Lost objects</h1>
+    @if (status() === 'loaded') {
+      <p class="count">{{ countText() }}</p>
     }
-  }
-</dz-table-body>
+    <!-- Always in the page, so screen readers announce when its text changes -->
+    <p class="refreshing" role="status">
+      @if (showSkeleton()) {
+        <span class="visually-hidden">Loading…</span>
+      } @else if (refreshing()) {
+        Refreshing…
+      }
+    </p>
+  </div>
+
+  <button type="button" class="button" [disabled]="status() === 'loading'" (click)="load()">
+    <svg lucideRefreshCw></svg> Refresh
+  </button>
+</header>
+
+<div class="toolbar">
+  <div class="search">
+    <svg lucideSearch aria-hidden="true"></svg>
+    <input
+      #search
+      type="search"
+      aria-label="Search lost objects"
+      placeholder="Search by name or location"
+      [value]="query()"
+      (input)="query.set(search.value)"
+    />
+  </div>
+
+  <div class="segmented" role="group" aria-label="Filter by status">
+    @for (filter of statusFilters; track filter.value) {
+      <button
+        type="button"
+        [attr.aria-pressed]="statusFilter() === filter.value"
+        (click)="statusFilter.set(filter.value)"
+      >
+        {{ filter.label }}
+      </button>
+    }
+  </div>
+</div>
+
+<dz-table [attr.aria-busy]="showSkeleton()">
+  <dz-table-header>
+    <dz-table-head width="3em"> # </dz-table-head>
+    <dz-table-head> Name </dz-table-head>
+    <dz-table-head> Location </dz-table-head>
+    <dz-table-head> Status </dz-table-head>
+  </dz-table-header>
+  <dz-table-body>
+    @if (showSkeleton()) {
+      @for (row of skeletonRows; track row) {
+        <dz-table-row>
+          <dz-table-cell label="#" width="3em"><app-skeleton width="1.5em" /></dz-table-cell>
+          <dz-table-cell label="Name" [column]="true">
+            <app-skeleton width="60%" />
+            <app-skeleton width="40%" height="0.75em" />
+          </dz-table-cell>
+          <dz-table-cell label="Location"><app-skeleton width="50%" /></dz-table-cell>
+          <dz-table-cell label="Status">
+            <app-skeleton width="5em" height="1.5em" />
+          </dz-table-cell>
+        </dz-table-row>
+      }
+    } @else if (status() !== 'error') {
+      @for (lostObject of filteredLostObjects(); track lostObject.id; let position = $index) {
+        <dz-table-row>
+          <dz-table-cell label="#" width="3em">{{ position + 1 }}</dz-table-cell>
+          <dz-table-cell label="Name" [column]="true">
+            <a class="name-link" [routerLink]="['/lost-objects', lostObject.id]">
+              {{ lostObject.name }}
+            </a>
+            <span class="description">{{ lostObject.description }}</span>
+          </dz-table-cell>
+          <dz-table-cell label="Location">{{ lostObject.location }}</dz-table-cell>
+          <dz-table-cell label="Status">
+            <app-status-badge [status]="lostObject.status" />
+          </dz-table-cell>
+        </dz-table-row>
+      }
+    }
+  </dz-table-body>
 </dz-table>
+
+<!-- dz-table has no colspan, so these messages live right below the table -->
+@if (status() === 'error') {
+  <div class="state-panel">
+    <p>Could not load the lost objects.</p>
+    <button type="button" class="button" (click)="load()">Try again</button>
+  </div>
+} @else if (status() === 'loaded' && filteredLostObjects().length === 0) {
+  <div class="state-panel">
+    @if (isFiltering()) {
+      <p>No lost objects match your search.</p>
+      <button type="button" class="button" (click)="clearFilters()">Clear filters</button>
+    } @else {
+      <p>No lost objects yet.</p>
+    }
+  </div>
+}

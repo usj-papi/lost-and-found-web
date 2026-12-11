@@ -14,6 +14,83 @@ label {
   font-weight: var(--weight-semibold);
 }
 
+/* Our own arrow: the native one ignores padding and sticks to the border */
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+select {
+  appearance: none;
+  padding-right: var(--space-8);
+  cursor: pointer;
+}
+
+.control svg {
+  position: absolute;
+  right: var(--space-3);
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: rotate var(--transition);
+}
+
+/* Customizable select: browsers that support it let us style the dropdown list too.
+   The others keep their native list, which still works. */
+@supports (appearance: base-select) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+
+  /* We already draw our own arrow */
+  select::picker-icon {
+    display: none;
+  }
+
+  /* The arrow turns while the list is open */
+  .control:has(select:open) svg {
+    rotate: 180deg;
+  }
+
+  select::picker(select) {
+    margin-block: var(--space-1);
+    padding: var(--space-1);
+    background: var(--color-bg);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+
+  option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  option:hover,
+  option:focus-visible {
+    background: var(--color-hover);
+    outline: none;
+  }
+
+  option:checked {
+    font-weight: var(--weight-semibold);
+  }
+
+  /* The tick of the selected option, on the right */
+  option::checkmark {
+    order: 1;
+    margin-left: auto;
+    color: var(--color-primary);
+  }
+}
+
 .errors {
   display: flex;
   flex-direction: column;

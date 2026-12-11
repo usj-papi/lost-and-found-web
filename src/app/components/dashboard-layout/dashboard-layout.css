@@ -37,6 +37,16 @@
   padding: 1em;
 }
 
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  gap: 1em;
+  height: 100%;
+}
+
 nav h1 {
   font-size: 1.25em;
   font-weight: 600;

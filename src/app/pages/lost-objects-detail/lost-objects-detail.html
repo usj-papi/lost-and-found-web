@@ -1,4 +1,55 @@
-<p>Name: {{ lostObject()?.name }}</p>
-<p>Description: {{ lostObject()?.description }}</p>
-<p>Location: {{ lostObject()?.location }}</p>
-<p>Status: {{ lostObject()?.status }}</p>
+<a class="back-link" routerLink="/lost-objects"><svg lucideArrowLeft></svg> Back to lost objects</a>
+
+@switch (status()) {
+  @case ('loading') {
+    <div class="loading" aria-busy="true">
+      <span class="visually-hidden">Loading…</span>
+      <div class="title">
+        <app-skeleton width="12em" height="1.75em" />
+        <app-skeleton width="5em" height="1.5em" />
+      </div>
+      <div class="detail-card">
+        @for (line of [1, 2]; track line) {
+          <app-skeleton width="6em" />
+          <app-skeleton width="70%" />
+        }
+      </div>
+    </div>
+  }
+  @case ('not-found') {
+    <div class="state-panel">
+      <p>This lost object does not exist</p>
+      <a class="button" routerLink="/lost-objects">Go to the list</a>
+    </div>
+  }
+  @case ('error') {
+    <div class="state-panel">
+      <p>Could not load the lost object.</p>
+      <button type="button" class="button" (click)="load()">Try again</button>
+    </div>
+  }
+  @case ('loaded') {
+    @if (lostObject(); as item) {
+      <header class="detail-header">
+        <div class="title">
+          <h1>{{ item.name }}</h1>
+          <app-status-badge [status]="item.status" />
+        </div>
+
+        @if (authService.isAdmin()) {
+          <a class="button" [routerLink]="['/lost-objects', id(), 'edit']">
+            <svg lucidePencil></svg> Edit
+          </a>
+        }
+      </header>
+
+      <dl class="detail-card">
+        <dt>Description</dt>
+        <dd class="description">{{ item.description }}</dd>
+
+        <dt>Location</dt>
+        <dd>{{ item.location }}</dd>
+      </dl>
+    }
+  }
+}

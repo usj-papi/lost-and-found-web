@@ -1,5 +1,6 @@
 import { Component, computed, input, model, output } from '@angular/core';
 import { FormValueControl, ValidationError } from '@angular/forms/signals';
+import { LucideChevronDown } from '@lucide/angular';
 
 export type SelectOption = {
   value: string;
@@ -7,6 +8,7 @@ export type SelectOption = {
 };
 
 @Component({
+  imports: [LucideChevronDown],
   selector: 'app-select-input',
   styleUrl: './select-input.css',
   templateUrl: './select-input.html',
