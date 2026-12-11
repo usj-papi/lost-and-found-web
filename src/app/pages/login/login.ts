@@ -1,11 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
-import { form, FormField, required } from '@angular/forms/signals';
-import { Router } from '@angular/router';
+import { form, FormField, required, submit } from '@angular/forms/signals';
+import { Router, RouterLink } from '@angular/router';
 import { LoginUseCase } from '../../../contexts/users/application/usecases/login.usecase';
 import { Credentials } from '../../../contexts/users/domain/entities/credentials.entity';
+import { TextInput } from '../../components/forms/text-input/text-input';
 
 @Component({
-  imports: [FormField],
+  imports: [FormField, TextInput, RouterLink],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
@@ -13,33 +14,28 @@ import { Credentials } from '../../../contexts/users/domain/entities/credentials
 export class Login {
   private readonly router = inject(Router);
   private readonly loginUseCase = inject(LoginUseCase);
-  private readonly isLoggingIn = signal(false);
 
-  private loginModel = signal<Credentials>({
+  private readonly loginModel = signal<Credentials>({
     username: '',
     password: '',
   });
 
-  protected loginForm = form(this.loginModel, (schema) => {
-    required(schema.username);
-    required(schema.password);
+  protected readonly loginForm = form(this.loginModel, (schema) => {
+    required(schema.username, { message: 'Username is required' });
+    required(schema.password, { message: 'Password is required' });
   });
 
-  public handleLogin(event: Event) {
+  protected handleLogin(event: Event): void {
     event.preventDefault();
 
-    if (this.loginForm().valid()) {
-      this.isLoggingIn.set(true);
+    // submit() marks every field as touched and only runs the action if the form is valid
+    submit(this.loginForm, async () => {
+      // LoginUseCase returns false on wrong credentials (the interceptor already showed the toast)
+      const loggedIn = await this.loginUseCase.execute(this.loginModel());
 
-      const user = this.loginModel();
-      this.loginUseCase
-        .execute(user)
-        .then((createdUser) => {
-          this.router.navigate(['/auth/login']);
-        })
-        .finally(() => {
-          this.isLoggingIn.set(false);
-        });
-    }
+      if (loggedIn) {
+        this.router.navigate(['/']);
+      }
+    });
   }
 }

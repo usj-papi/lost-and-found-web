@@ -1,0 +1,20 @@
+<label>
+  <span class="label">{{ label() }}</span>
+  <textarea
+    #control
+    [rows]="rows()"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [class.invalid]="showErrors()"
+    [attr.aria-invalid]="showErrors()"
+    (input)="value.set(control.value)"
+    (blur)="touch.emit()"
+  ></textarea>
+</label>
+@if (showErrors()) {
+  <ul class="errors" role="alert">
+    @for (error of errors(); track $index) {
+      <li>{{ error.message }}</li>
+    }
+  </ul>
+}

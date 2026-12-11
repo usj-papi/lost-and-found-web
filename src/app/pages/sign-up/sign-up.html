@@ -1,10 +1,19 @@
-<form>
-  <h1>Sign Up</h1>
+<form class="form-card" novalidate (submit)="handleSignUp($event)">
+  <h1>Sign up</h1>
 
-  <input type="text" [formField]="signUpForm.name" placeholder="Name">
-  <input type="text" [formField]="signUpForm.username" placeholder="Username">
-  <input type="email" [formField]="signUpForm.email" placeholder="Email">
-  <input type="password" [formField]="signUpForm.password" placeholder="Password">
+  <app-text-input label="Name" autocomplete="name" [formField]="signUpForm.name" />
+  <app-text-input label="Username" autocomplete="username" [formField]="signUpForm.username" />
+  <app-text-input label="Email" type="email" autocomplete="email" [formField]="signUpForm.email" />
+  <app-text-input
+    label="Password"
+    type="password"
+    autocomplete="new-password"
+    [formField]="signUpForm.password"
+  />
 
-  <button type="submit" (click)="handleSignUp($event)" [disabled]="signUpForm().invalid() || isCreating()">Sign Up</button>
+  <button type="submit" class="button button-primary" [disabled]="signUpForm().submitting()">
+    {{ signUpForm().submitting() ? 'Creating account…' : 'Create account' }}
+  </button>
+
+  <p class="form-footer">Already have an account? <a routerLink="/auth/login">Log in</a></p>
 </form>

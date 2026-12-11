@@ -1,0 +1,21 @@
+<label>
+  <span class="label">{{ label() }}</span>
+  <select
+    #control
+    [class.invalid]="showErrors()"
+    [attr.aria-invalid]="showErrors()"
+    (change)="value.set(control.value)"
+    (blur)="touch.emit()"
+  >
+    @for (option of options(); track option.value) {
+      <option [value]="option.value" [selected]="option.value === value()">{{ option.label }}</option>
+    }
+  </select>
+</label>
+@if (showErrors()) {
+  <ul class="errors" role="alert">
+    @for (error of errors(); track $index) {
+      <li>{{ error.message }}</li>
+    }
+  </ul>
+}

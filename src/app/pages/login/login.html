@@ -1,8 +1,17 @@
-<form>
-  <h1>Login</h1>
+<form class="form-card" novalidate (submit)="handleLogin($event)">
+  <h1>Log in</h1>
 
-  <input type="text" [formField]="loginForm.username" placeholder="Username">
-  <input type="password" [formField]="loginForm.password" placeholder="Password">
+  <app-text-input label="Username" autocomplete="username" [formField]="loginForm.username" />
+  <app-text-input
+    label="Password"
+    type="password"
+    autocomplete="current-password"
+    [formField]="loginForm.password"
+  />
 
-  <button type="submit" (click)="handleLogin($event)" [disabled]="loginForm().invalid() || isLoggingIn()">Login</button>
+  <button type="submit" class="button button-primary" [disabled]="loginForm().submitting()">
+    {{ loginForm().submitting() ? 'Logging in…' : 'Log in' }}
+  </button>
+
+  <p class="form-footer">No account yet? <a routerLink="/auth/signup">Sign up</a></p>
 </form>

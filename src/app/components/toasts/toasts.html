@@ -1,0 +1,13 @@
+<div class="toasts" aria-live="polite">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div
+      class="toast toast-{{ toast.type }}"
+      [attr.role]="toast.type === 'error' ? 'alert' : 'status'"
+    >
+      <p>{{ toast.message }}</p>
+      <button type="button" aria-label="Close" (click)="toastService.dismiss(toast.id)">
+        <svg lucideX></svg>
+      </button>
+    </div>
+  }
+</div>
