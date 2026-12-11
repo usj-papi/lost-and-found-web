@@ -1,4 +1,5 @@
-import { computed, inject, Service } from '@angular/core';
+import { computed, inject, Service, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
 import { UserService } from '../../../contexts/users/application/user.service';
 import { User, UserRole } from '../../../contexts/users/domain/entities/user.entity';
@@ -8,15 +9,22 @@ import { LocalStorageKeys, LocalStorageService } from '../local-storage/local-st
 export class AuthService {
   private readonly localStorageService = inject(LocalStorageService);
   private readonly userService = inject(UserService);
+  private readonly router = inject(Router);
 
-  private user: User | undefined;
-  private token: string | undefined;
+  // Signals, so that isAuthenticated() recomputes after login and logout
+  private readonly user = signal<User | undefined>(undefined);
+  private readonly token = signal<string | undefined>(undefined);
   private refreshToken: string | undefined;
 
-  public isAuthenticated = computed(() => !!this.token && !!this.user);
+  public isAuthenticated = computed(() => !!this.token() && !!this.user());
+  public isAdmin = computed(() => this.isAuthenticated() && this.user()?.role === 'admin');
+
+  public getUser(): User | undefined {
+    return this.user();
+  }
 
   constructor() {
-    this.token = this.localStorageService.getItem(LocalStorageKeys.TOKEN) ?? undefined;
+    this.token.set(this.localStorageService.getItem(LocalStorageKeys.TOKEN) ?? undefined);
     this.refreshToken =
       this.localStorageService.getItem(LocalStorageKeys.REFRESH_TOKEN) ?? undefined;
 
@@ -24,17 +32,28 @@ export class AuthService {
   }
 
   public setTokens(token: string, refreshToken: string): void {
-    this.token = token;
+    this.token.set(token);
     this.refreshToken = refreshToken;
 
     this.decodeUserFromToken();
 
-    this.localStorageService.setItem(LocalStorageKeys.TOKEN, this.token);
+    this.localStorageService.setItem(LocalStorageKeys.TOKEN, token);
     this.localStorageService.setItem(LocalStorageKeys.REFRESH_TOKEN, this.refreshToken);
   }
 
   public getToken(): string | undefined {
-    return this.token;
+    return this.token();
+  }
+
+  public logout(): void {
+    this.token.set(undefined);
+    this.refreshToken = undefined;
+    this.user.set(undefined);
+
+    this.localStorageService.removeItem(LocalStorageKeys.TOKEN);
+    this.localStorageService.removeItem(LocalStorageKeys.REFRESH_TOKEN);
+
+    this.router.navigate(['/auth/login']);
   }
 
   public refresh(): Promise<string> {
@@ -51,16 +70,18 @@ export class AuthService {
   }
 
   private decodeUserFromToken(): void {
-    if (!this.token) {
+    const token = this.token();
+
+    if (!token) {
       return;
     }
 
-    const jwtContent = jwtDecode<Record<string, string>>(this.token);
+    const jwtContent = jwtDecode<Record<string, string>>(token);
 
-    this.user = {
+    this.user.set({
       id: jwtContent['sub'] ?? '',
       username: jwtContent['username'] ?? '',
       role: (jwtContent['role'] as UserRole) ?? '',
-    };
+    });
   }
 }

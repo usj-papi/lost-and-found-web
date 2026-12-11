@@ -1,27 +1,17 @@
-.layout {
-  display: grid;
-  grid-template-columns: 200px 1fr 200px;
-  grid-template-rows: 50px 1fr;
-  grid-template-areas: "left top right"
-                       "left content right";
-  height: 100vh;
+.overview-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+  padding-top: 1em;
 }
 
-.left-sidebar {
-  grid-area: left;
-  background: red;
+.cards {
+  display: flex;
+  flex-direction: row;
+  gap: 1em;
+  flex-wrap: wrap;
 }
 
-.right-sidebar {
-  grid-area: right;
-  background: purple;
-}
-
-.topbar {
-  grid-area: top;
-  background: blue;
-}
-
-.content { 
-  grid-area: content;
+.cards app-highlight-card {
+  flex: 1;
 }

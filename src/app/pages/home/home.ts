@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { HighlightCard } from '../../components/highlight-card/highlight-card';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [HighlightCard],
   selector: 'app-home',
   styleUrl: './home.css',
   templateUrl: './home.html',
