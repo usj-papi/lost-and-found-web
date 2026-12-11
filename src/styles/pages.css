@@ -1,6 +1,7 @@
 /* =========================================================
    PAGES: pieces shared by the dashboard pages
-   (back link, screen reader text, empty and error messages)
+   (back link, screen reader text, empty and error messages,
+   list header, toolbar, table and form page actions)
    ========================================================= */
 
 .back-link {
@@ -48,4 +49,118 @@
   background: var(--color-surface);
   border: var(--border);
   border-radius: var(--radius-lg);
+}
+
+/* ---------- List pages: header with count and refresh ---------- */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.count,
+.refreshing {
+  color: var(--color-text-muted);
+}
+
+.refreshing {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}
+
+/* ---------- Toolbar: search + segmented filter ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.search {
+  position: relative;
+  flex: 1;
+  max-width: 360px;
+}
+
+.search svg {
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-8);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.search input:focus-visible,
+.segmented button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: var(--space-1);
+  gap: var(--space-1);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.segmented button {
+  padding: var(--space-1) var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.segmented button:hover {
+  background: var(--color-hover);
+}
+
+/* The pressed button is the active filter */
+.segmented button[aria-pressed='true'] {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Table ---------- */
+dz-table {
+  --dz-table-border-color: var(--color-border);
+  --dz-table-head-font-weight: var(--weight-semibold);
+  --dz-table-label-color: var(--color-text-muted);
+}
+
+dz-table-row:hover {
+  background: var(--color-hover);
+}
+
+/* ---------- Form pages ---------- */
+/* Label + input placeholder while the form loads */
+.field-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Submit and Cancel buttons at the end of a form */
+.actions {
+  display: flex;
+  gap: var(--space-3);
 }

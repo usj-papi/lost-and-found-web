@@ -81,6 +81,7 @@ export class AuthService {
     this.user.set({
       id: jwtContent['sub'] ?? '',
       username: jwtContent['username'] ?? '',
+      name: jwtContent['name'],
       role: (jwtContent['role'] as UserRole) ?? '',
     });
   }

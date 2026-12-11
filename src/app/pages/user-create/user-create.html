@@ -1,0 +1,23 @@
+<a class="back-link" routerLink="/users"><svg lucideArrowLeft></svg> Back to users</a>
+
+<h1>New user</h1>
+
+<form class="form-card" novalidate (submit)="handleCreate($event)">
+  <app-text-input label="Name" [formField]="userForm.name" />
+  <app-text-input label="Username" [formField]="userForm.username" />
+  <app-text-input label="Email" type="email" [formField]="userForm.email" />
+  <app-text-input
+    label="Password"
+    type="password"
+    autocomplete="new-password"
+    [formField]="userForm.password"
+  />
+  <app-select-input label="Role" [options]="roleOptions" [formField]="userForm.role" />
+
+  <div class="actions">
+    <button type="submit" class="button button-primary" [disabled]="userForm().submitting()">
+      {{ userForm().submitting() ? 'Creating…' : 'Create user' }}
+    </button>
+    <a class="button" routerLink="/users">Cancel</a>
+  </div>
+</form>

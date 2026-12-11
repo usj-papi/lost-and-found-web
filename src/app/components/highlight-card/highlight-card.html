@@ -1,9 +1,17 @@
-<div class="highlight-card">  
+<div [class]="['highlight-card', color()]">
   <p class="title">
     {{ title() }}
   </p>
-  
-  <p class="value">
-    {{ value() }}
-  </p>
+
+  @if (loading()) {
+    <app-skeleton width="3em" height="2.25rem" />
+  } @else {
+    <p class="value">
+      {{ value() }}
+    </p>
+  }
+
+  @if (hint()) {
+    <p class="hint">{{ hint() }}</p>
+  }
 </div>

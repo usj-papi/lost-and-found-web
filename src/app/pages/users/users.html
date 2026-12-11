@@ -1,6 +1,135 @@
-<h1>Users</h1>
-<ul>
-  @for (user of users(); track user.id) {
-    <li>{{ user.username }} - {{ user.email }}</li>
-  }
-</ul>
+<header class="page-header">
+  <div>
+    <h1>Users</h1>
+    @if (status() === 'loaded') {
+      <p class="count">{{ countText() }}</p>
+    }
+    <!-- Always in the page, so screen readers announce when its text changes -->
+    <p class="refreshing" role="status">
+      @if (showSkeleton()) {
+        <span class="visually-hidden">Loading…</span>
+      } @else if (refreshing()) {
+        Refreshing…
+      }
+    </p>
+  </div>
+
+  <div class="header-actions">
+    <button type="button" class="button" [disabled]="status() === 'loading'" (click)="load()">
+      <svg lucideRefreshCw></svg> Refresh
+    </button>
+    <a class="button button-primary" routerLink="/users/new">
+      <svg lucideUserPlus></svg> New user
+    </a>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="search">
+    <svg lucideSearch aria-hidden="true"></svg>
+    <input
+      #search
+      type="search"
+      aria-label="Search users"
+      placeholder="Search by name, username or email"
+      [value]="query()"
+      (input)="query.set(search.value)"
+    />
+  </div>
+
+  <div class="segmented" role="group" aria-label="Filter by role">
+    @for (filter of roleFilters; track filter.value) {
+      <button
+        type="button"
+        [attr.aria-pressed]="roleFilter() === filter.value"
+        (click)="roleFilter.set(filter.value)"
+      >
+        {{ filter.label }}
+      </button>
+    }
+  </div>
+</div>
+
+<dz-table [attr.aria-busy]="showSkeleton()">
+  <dz-table-header>
+    <dz-table-head> Name </dz-table-head>
+    <dz-table-head> Email </dz-table-head>
+    <dz-table-head> Role </dz-table-head>
+    <dz-table-head> Created </dz-table-head>
+    <dz-table-head width="6em" align="end">
+      <span class="visually-hidden">Actions</span>
+    </dz-table-head>
+  </dz-table-header>
+  <dz-table-body>
+    @if (showSkeleton()) {
+      @for (row of skeletonRows; track row) {
+        <dz-table-row>
+          <dz-table-cell label="Name" [column]="true">
+            <app-skeleton width="60%" />
+            <app-skeleton width="40%" height="0.75em" />
+          </dz-table-cell>
+          <dz-table-cell label="Email"><app-skeleton width="70%" /></dz-table-cell>
+          <dz-table-cell label="Role"><app-skeleton width="4em" height="1.5em" /></dz-table-cell>
+          <dz-table-cell label="Created"><app-skeleton width="6em" /></dz-table-cell>
+          <dz-table-cell width="6em" align="end">
+            <app-skeleton width="4em" height="2em" />
+          </dz-table-cell>
+        </dz-table-row>
+      }
+    } @else if (status() !== 'error') {
+      @for (user of filteredUsers(); track user.id) {
+        <dz-table-row>
+          <dz-table-cell label="Name" [column]="true">
+            <span class="name">{{ user.name || user.username }}</span>
+            <span class="username">&#64;{{ user.username }}</span>
+          </dz-table-cell>
+          <dz-table-cell label="Email">
+            @if (user.email) {
+              {{ user.email }}
+            } @else {
+              <span class="missing">—</span>
+            }
+          </dz-table-cell>
+          <dz-table-cell label="Role">
+            <app-role-badge [role]="user.role" />
+          </dz-table-cell>
+          <dz-table-cell label="Created">
+            @if (user.createdAt) {
+              {{ user.createdAt | date: 'mediumDate' }}
+            } @else {
+              <span class="missing">—</span>
+            }
+          </dz-table-cell>
+          <dz-table-cell width="6em" align="end">
+            <div class="actions">
+              <a
+                class="button icon-button"
+                [routerLink]="['/users', user.id, 'edit']"
+                [attr.aria-label]="'Edit ' + user.username"
+              >
+                <svg lucidePencil></svg>
+              </a>
+            </div>
+          </dz-table-cell>
+        </dz-table-row>
+      }
+    }
+  </dz-table-body>
+</dz-table>
+
+<!-- dz-table has no colspan, so these messages live right below the table -->
+@if (status() === 'error') {
+  <div class="state-panel">
+    <p>Could not load the users.</p>
+    <button type="button" class="button" (click)="load()">Try again</button>
+  </div>
+} @else if (status() === 'loaded' && filteredUsers().length === 0) {
+  <div class="state-panel">
+    @if (isFiltering()) {
+      <p>No users match your search.</p>
+      <button type="button" class="button" (click)="clearFilters()">Clear filters</button>
+    } @else {
+      <p>No users yet.</p>
+    }
+  </div>
+}

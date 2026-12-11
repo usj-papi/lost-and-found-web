@@ -6,6 +6,19 @@
   flex-direction: column;
   gap: 0.5em;
   min-width: 200px;
+  height: 100%;
+}
+
+.purple {
+  background-color: var(--bg-purple);
+}
+
+.mint {
+  background-color: var(--mint);
+}
+
+.yellow {
+  background-color: var(--yellow);
 }
 
 .title {
@@ -14,5 +27,12 @@
 
 .value {
   font-size: 2em;
+  line-height: 2.25rem;
   font-weight: var(--weight-semibold);
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
 }

@@ -24,7 +24,8 @@ export class PublicUserMapper implements Mapper<User, PublicUserDTO> {
       username: dto.username,
       name: dto.name,
       role: dto.role,
-      email: dto.email,
+      // Old accounts may have no email: the entity uses undefined for "missing"
+      email: dto.email ?? undefined,
       createdAt: new Date(dto.created_at),
     };
   }

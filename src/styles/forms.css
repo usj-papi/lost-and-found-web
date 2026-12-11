@@ -72,6 +72,11 @@ form select.invalid {
     opacity var(--transition);
 }
 
+.icon-button {
+  padding: var(--space-3);
+  aspect-ratio: 1;
+}
+
 .button:hover {
   background: var(--color-hover);
 }

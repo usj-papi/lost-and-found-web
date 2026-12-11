@@ -1,11 +1,10 @@
 import { Routes } from '@angular/router';
 import { DashboardLayout } from './components/dashboard-layout/dashboard-layout';
-import { authGuard } from './guards/auth-guard';
 import { Contact } from './pages/contact/contact';
 import { Home } from './pages/home/home';
-import { Users } from './pages/users/users';
 import { authRoutes } from './routes/auth.routes';
 import { lostObjectRoutes } from './routes/lost-object.routes';
+import { userRoutes } from './routes/user.routes';
 
 export const routes: Routes = [
   {
@@ -18,11 +17,7 @@ export const routes: Routes = [
         pathMatch: 'full',
       },
       ...lostObjectRoutes,
-      {
-        path: 'users',
-        canActivate: [authGuard],
-        component: Users,
-      },
+      ...userRoutes,
     ],
   },
   {

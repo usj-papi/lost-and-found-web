@@ -1,11 +1,85 @@
-<div class="overview-content">
-  <h2>Overview</h2>
+<header>
+  <h1>{{ greeting() }}</h1>
+  <p class="subtitle">Here is what is happening with lost objects.</p>
+</header>
 
-  <div class="cards">
-    <app-highlight-card title="Lost objects" value="10"></app-highlight-card>
-    <app-highlight-card title="Lost objects" value="10"></app-highlight-card>
-    <app-highlight-card title="Lost objects" value="10"></app-highlight-card>
-    <app-highlight-card title="Lost objects" value="10"></app-highlight-card>
+<!-- Always in the page, so screen readers announce when the data arrives -->
+<p class="visually-hidden" role="status">
+  @if (status() === 'loading') {
+    Loading…
+  }
+</p>
+
+@if (status() === 'error') {
+  <div class="state-panel">
+    <p>Could not load the lost objects.</p>
+    <button type="button" class="button" (click)="load()">Try again</button>
   </div>
+} @else {
+  <section class="cards" aria-label="Overview" [attr.aria-busy]="status() === 'loading'">
+    <app-highlight-card
+      title="Total lost objects"
+      color="purple"
+      [value]="total()"
+      [loading]="status() === 'loading'"
+    />
+    <app-highlight-card
+      title="Stored"
+      hint="Waiting for their owner"
+      color="yellow"
+      [value]="storedObjects().length"
+      [loading]="status() === 'loading'"
+    />
+    <app-highlight-card
+      title="Returned"
+      hint="Back with their owner"
+      color="blue"
+      [value]="returnedCount()"
+      [loading]="status() === 'loading'"
+    />
+    <app-highlight-card
+      title="Return rate"
+      hint="Of all lost objects"
+      color="mint"
+      [value]="returnRate()"
+      [loading]="status() === 'loading'"
+    />
+  </section>
 
-</div>
+  <section class="waiting">
+    <header class="waiting-header">
+      <h2>Waiting for their owner</h2>
+      <a class="button" routerLink="/lost-objects">View all lost objects</a>
+    </header>
+
+    @if (status() === 'loading') {
+      <ul class="waiting-list">
+        @for (line of skeletonLines; track line) {
+          <li>
+            <div>
+              <app-skeleton width="10em" />
+              <app-skeleton width="6em" height="0.75em" />
+            </div>
+            <app-skeleton width="5em" height="1.5em" />
+          </li>
+        }
+      </ul>
+    } @else if (waitingObjects().length === 0) {
+      <p class="empty">Nothing waiting: every object has been returned.</p>
+    } @else {
+      <ul class="waiting-list">
+        @for (lostObject of waitingObjects(); track lostObject.id) {
+          <li>
+            <div>
+              <a class="name-link" [routerLink]="['/lost-objects', lostObject.id]">
+                {{ lostObject.name }}
+              </a>
+              <span class="location">{{ lostObject.location }}</span>
+            </div>
+            <app-status-badge [status]="lostObject.status" />
+          </li>
+        }
+      </ul>
+    }
+  </section>
+}

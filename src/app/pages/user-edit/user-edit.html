@@ -1,0 +1,57 @@
+<a class="back-link" routerLink="/users"><svg lucideArrowLeft></svg> Back to users</a>
+
+<h1>Edit user</h1>
+
+@switch (status()) {
+  @case ('loading') {
+    <div class="form-card" aria-busy="true">
+      <span class="visually-hidden">Loading…</span>
+      @for (field of [1, 2, 3, 4, 5]; track field) {
+        <div class="field-skeleton">
+          <app-skeleton width="6em" />
+          <app-skeleton height="2.25em" />
+        </div>
+      }
+    </div>
+  }
+  @case ('not-found') {
+    <div class="state-panel">
+      <p>This user does not exist</p>
+      <a class="button" routerLink="/users">Go to the list</a>
+    </div>
+  }
+  @case ('error') {
+    <div class="state-panel">
+      <p>Could not load the user.</p>
+      <button type="button" class="button" (click)="load()">Try again</button>
+    </div>
+  }
+  @case ('loaded') {
+    <form class="form-card" novalidate (submit)="handleSave($event)">
+      <app-text-input label="Name" [formField]="userForm.name" />
+      <app-text-input label="Username" [formField]="userForm.username" />
+      <app-text-input label="Email" type="email" [formField]="userForm.email" />
+
+      @if (isSelf()) {
+        <p class="note">You cannot change your own role.</p>
+      } @else {
+        <app-select-input label="Role" [options]="roleOptions" [formField]="userForm.role" />
+      }
+
+      <app-text-input
+        label="New password"
+        type="password"
+        autocomplete="new-password"
+        placeholder="Leave blank to keep the current password"
+        [formField]="userForm.password"
+      />
+
+      <div class="actions">
+        <button type="submit" class="button button-primary" [disabled]="userForm().submitting()">
+          {{ userForm().submitting() ? 'Saving…' : 'Save changes' }}
+        </button>
+        <a class="button" routerLink="/users">Cancel</a>
+      </div>
+    </form>
+  }
+}
